@@ -1,0 +1,53 @@
+# GitHub Pages への公開。main に push されたら、ゲームに必要なファイルだけを
+# まとめて（_site）アップロードする。ビルドツールは使わない（素の静的ファイル）。
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/game _site/vendor/pixelfx
+          cp index.html _site/
+          cp game/index.html _site/game/
+          cp -r game/src _site/game/src
+          cp -r vendor/pixelfx/src _site/vendor/pixelfx/src
+          cp vendor/pixelfx/NOTICE.md _site/vendor/pixelfx/NOTICE.md 2>/dev/null || true
+          touch _site/.nojekyll
+          # 相対パスだけで動くこと（絶対パスの script/link が残っていないか）
+          if grep -nE '(src|href)="/' _site/index.html _site/game/index.html; then
+            echo "::error::絶対パスの参照が残っています（Pages のサブパスで404になります）"
+            exit 1
+          fi
+          du -sh _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
