@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KA — 夜の蚊取り</title>
+    <!-- GitHub Pages のプロジェクトページ（/game4/）から、ゲーム本体（/game4/game/）へ送る -->
+    <meta http-equiv="refresh" content="0; url=./game/" />
+    <link rel="canonical" href="./game/" />
+    <style>
+      :root { --bg: #07060c; --ink: #e6e2ff; --dim: #8b85b0; --warm: #ffd9a8; }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: radial-gradient(ellipse at 50% 40%, #14111f 0%, var(--bg) 70%);
+        color: var(--ink);
+        font-family: ui-monospace, "SFMono-Regular", Menlo, "Hiragino Kaku Gothic ProN", Meiryo, monospace;
+      }
+      main {
+        height: 100%;
+        display: grid;
+        place-content: center;
+        gap: 18px;
+        text-align: center;
+        padding: 24px;
+      }
+      h1 { margin: 0; font-size: clamp(34px, 9vw, 64px); letter-spacing: 0.3em; margin-left: 0.3em; }
+      p { margin: 0; color: var(--dim); line-height: 1.9; font-size: 13px; }
+      a {
+        color: var(--warm);
+        font-size: 14px;
+        letter-spacing: 0.14em;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255, 217, 168, 0.4);
+        padding-bottom: 2px;
+      }
+      a:hover { border-bottom-color: var(--warm); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>KA</h1>
+      <p>夜の蚊取り — MOSQUITO NIGHT</p>
+      <p><a href="./game/">▶ ゲームをはじめる（自動で移動しない場合）</a></p>
+    </main>
+    <script>
+      location.replace("./game/");
+    </script>
+  </body>
+</html>
