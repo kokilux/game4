@@ -2,10 +2,16 @@
 
 **KA — 夜の蚊取り**（ブラウザ / 45秒 / 320×180）と、その制作に使うエージェントスキル集。
 
+**▶ ブラウザで遊ぶ: <https://kokilux.github.io/game4/>**（GitHub Pages / `main` をそのまま配信）
+
 ```bash
 npm run dev     # http://localhost:5173/game/
 npm test        # ゲームロジックの回帰テスト
 ```
+
+公開は Pages の「Deploy from a branch: `main` / `/ (root)`」だけで動く。
+`/` の `index.html` が `./game/` へ転送し、ゲーム内の読み込みはすべて相対パス（`./src/main.js` → `../../vendor/...`）なので、
+サブディレクトリ配信でも 404 にならない。`.nojekyll` で Jekyll の処理も止めている。
 
 - 遊び方・12アニメーション原則との対応 → [`game/README.md`](game/README.md)
 - テーマ検討の過程（日常体験の棚卸しと16の組み合わせ） → [`docs/theme-brainstorm.md`](docs/theme-brainstorm.md)
