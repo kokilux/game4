@@ -29,8 +29,9 @@ async function head(url) {
 // 2) ページとサブリソース
 const pageUrl = BASE + "/game/";
 const html = await (await fetch(pageUrl)).text();
-if (html.includes("/game/src/main.js")) ok("index.html は絶対パスで main.js を読み込む");
-else bad("index.html の <script src> が絶対パスになっていない");
+// GitHub Pages（/リポジトリ名/game/）でも動くよう、相対パスで読む
+if (html.includes('src="./src/main.js"')) ok("index.html は相対パスで main.js を読み込む");
+else bad('index.html の <script src> が "./src/main.js" になっていない');
 
 const scripts = [...html.matchAll(/<(?:script|link)[^>]+(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
 if (!scripts.length) bad("サブリソースが見つからない");
