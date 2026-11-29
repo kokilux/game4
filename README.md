@@ -9,7 +9,7 @@ npm run dev     # http://localhost:5173/game/
 npm test        # ゲームロジックの回帰テスト
 ```
 
-公開は Pages の「Deploy from a branch: `main` / `/ (root)`」だけで動く。
+公開は `.github/workflows/pages.yml`（main に push されたら `_site` を組み立てて Actions でデプロイ）で動く。
 `/` の `index.html` が `./game/` へ転送し、ゲーム内の読み込みはすべて相対パス（`./src/main.js` → `../../vendor/...`）なので、
 サブディレクトリ配信でも 404 にならない。`.nojekyll` で Jekyll の処理も止めている。
 
